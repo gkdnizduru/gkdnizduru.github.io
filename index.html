@@ -316,7 +316,7 @@ const C=[
 ['Vizyon Kampı Akran Rehberliği Eğitimi','Akran iletişimi, psikolojik sağlamlık, psikolojik ilk yardım, arabuluculuk, mentörlük · Bursa · 8–12 Şubat 2026','gsb-vizyon-akran-rehberligi.pdf'],
 ['Vizyon Kampı 18. Dönem','Girişim, siber güvenlik, bilimsel araştırma ve inovasyon atölyeleri · Ankara · 14–19 Aralık 2025','gsb-vizyon-kampi-18-donem.pdf']]]
 ];
-document.getElementById('certs').innerHTML=C.map(([h,s,l])=>`<div class="cg"><h3>${esc(h)}</h3><p>${esc(s)} · ${l.length} belge</p>${l.map(([n,m,f,t])=>`<div class="ce${t?' top':''}"><b>${esc(n)}</b><span>${esc(m)}</span><a href="sertifikalar/${f}" target="_blank" rel="noopener">Belgeyi gör</a></div>`).join('')}</div>`).join('');
+document.getElementById('certs').innerHTML=C.map(([h,s,l])=>`<div class="cg"><h3>${esc(h)}</h3><p>${esc(s)} · ${l.length} belge</p>${l.map(([n,m,f,t])=>`<div class="ce${t?' top':''}"><b>${esc(n)}</b><span>${esc(m)}</span><a href="${f}" target="_blank" rel="noopener">Belgeyi gör</a></div>`).join('')}</div>`).join('');
 
 const cp=document.getElementById('cp');
 cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('gokdenizduruu@gmail.com');cp.textContent='Kopyalandı ✓'}catch(e){cp.textContent='Kopyalanamadı, elle seçin'}setTimeout(()=>cp.textContent='Adresi kopyala',2200)});
